@@ -47,3 +47,4 @@ export default {
 OBSERVAÇÕES
  - Se editar o mesmo item nos dois aparelhos sem internet, vale o que sincronizar por último.
  - Continue exportando backup de vez em quando.
+ 
