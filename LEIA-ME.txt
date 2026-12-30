@@ -1,0 +1,49 @@
+CONTAS & GASTOS - PASSO A PASSO
+
+1) SALVAR SEUS DADOS (no app ANTIGO, onde você lançou as contas)
+ Aba Backup > Exportar backup. Guarde o arquivo no Drive. Não apague o app antigo.
+
+2) PUBLICAR (uma vez, grátis, no computador)
+ a. Crie conta em github.com > New repository > nome: contas > Public.
+ b. "uploading an existing file": arraste TODOS os arquivos desta pasta (sem o backup!) > Commit.
+ c. Settings > Pages > Branch: main, /(root) > Save.
+ d. Seu endereço: https://SEUUSUARIO.github.io/contas/
+
+3) LIGAR A SINCRONIZAÇÃO
+ a. console.firebase.google.com > criar projeto (plano Spark, sem cartão).
+ b. Authentication > Método de login > Google > Ativar.
+ c. Authentication > Configurações > Domínios autorizados > adicione SEUUSUARIO.github.io
+ d. Firestore Database > Criar banco (modo de produção, região southamerica-east1).
+ e. Aba Regras, substitua tudo por isto e Publique:
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/items/{item} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+ f. Configurações do projeto > Seus apps > Web (</>) > registre e copie o firebaseConfig.
+ g. No GitHub, edite firebase-config.js e deixe assim (com os seus valores):
+export default {
+  apiKey: "...",
+  authDomain: "...",
+  projectId: "...",
+  appId: "..."
+};
+
+4) INSTALAR
+ Android: abra o endereço no Chrome > menu ⋮ > Instalar app (ou Adicionar à tela inicial).
+ PC: abra no Chrome ou Edge > ícone de instalar na barra de endereço.
+
+5) IMPORTAR E CONFERIR (primeiro em UM só aparelho)
+ a. Aba Backup > Importar backup > escolha o arquivo.
+ b. Confira a mensagem verde e a tabela antes/depois; compare também com o app antigo.
+ c. Só então toque em "Entrar com Google".
+ d. No outro aparelho: apenas instale e entre com a MESMA conta. Não importe de novo.
+ e. Toque em "Conferir agora" nos dois e compare.
+ f. Teste: crie um gasto no celular, veja aparecer no PC e depois apague.
+
+OBSERVAÇÕES
+ - Se editar o mesmo item nos dois aparelhos sem internet, vale o que sincronizar por último.
+ - Continue exportando backup de vez em quando.
